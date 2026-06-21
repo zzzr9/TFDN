@@ -1,0 +1,50 @@
+MODEL:
+
+
+TRAIN:
+  pretrained_trans: ''
+  train_data_dir: [
+    './TextZoom/train1',
+    './TextZoom/train2',
+  ]
+  batch_size: 64   # 64
+  width: 128
+  height: 32
+  epochs: 200
+  cuda: True
+  ngpu: 1
+  workers: 0
+  resume: ""
+  ckpt_dir: './ckpt/with_test'
+  voc_type: 'all' #'digits lower upper all'
+  saveInterval: 200
+  displayInterval: 50 #display loss
+  lr: 0.001
+  optimizer: "Adam"
+  beta1: 0.9
+  manualSeed: 2048
+  max_len: 100
+  keep_ratio: False
+
+  VAL:
+    val_data_dir: [
+      './TextZoom/test/easy',
+      './TextZoom/test/medium',
+      './TextZoom/test/hard',
+    ]
+    n_vis: 10
+    vis_dir: 'demo'
+    valInterval: 400
+    rec_pretrained: './pre-train/aster.pth.tar'
+    moran_pretrained: './pre-train/moran.pth'
+    crnn_pretrained: './pre-train/crnn.pth'
+
+TEST:
+  checkpoint: ''
+  test_data_dir: [
+  ]
+
+CONVERT:
+  image_dir:
+  lmdb_dir:
+  n_convert: 10
